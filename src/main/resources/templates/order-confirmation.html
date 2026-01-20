@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmación de compra</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .header {
+            background-color: #1e40af;
+            color: white;
+            padding: 16px;
+            text-align: center;
+        }
+        .content {
+            padding: 20px;
+        }
+        .movie {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+        }
+        .movie img {
+            width: 80px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .footer {
+            background-color: #f9fafb;
+            padding: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #22c55e;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h2>🎟️ ¡Compra confirmada!</h2>
+    </div>
+
+    <div class="content">
+        <p>
+            Hola <strong th:text="${user.name}">Usuario</strong>,
+        </p>
+
+        <p>
+            Tu compra ha sido procesada exitosamente.
+            A continuación encontrarás el detalle de tu orden.
+        </p>
+
+        <p>
+            <strong>Orden #:</strong>
+            <span th:text="${order.orderId}"></span><br>
+
+            <strong>Método de pago:</strong>
+            <span th:text="${order.paymentMethod}"></span>
+        </p>
+
+        <h3>🎬 Películas adquiridas</h3>
+
+        <div th:each="movie : ${movies}" class="movie">
+            <img th:src="${movie.image}" alt="Poster película"/>
+
+            <div>
+                <h4 th:text="${movie.title}">Título</h4>
+                <p th:text="${movie.description}">Descripción</p>
+
+                <span class="badge">CONFIRMADO</span>
+            </div>
+        </div>
+
+        <p>
+            ¡Esperamos que disfrutes tu función! 🍿
+        </p>
+    </div>
+
+    <div class="footer">
+        © 2026 CineApp · Este es un correo automático, por favor no responder
+    </div>
+
+</div>
+</body>
+</html>
